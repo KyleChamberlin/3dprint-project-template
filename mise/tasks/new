@@ -8,8 +8,10 @@ set -euo pipefail
 template=$(gh repo view --json nameWithOwner --jq .nameWithOwner)
 visibility=--public
 if [ "${usage_private:-false}" = true ]; then visibility=--private; fi
-author=$(git config user.name)
-email=$(git config user.email)
+identity=$(git var GIT_AUTHOR_IDENT)
+author=${identity%% <*}
+email=${identity#*<}
+email=${email%%>*}
 cd "${usage_parent:-$MISE_PROJECT_ROOT/..}"
 gh repo create "${usage_name?}" --template "$template" "$visibility" --clone
 cd "$usage_name"
