@@ -33,6 +33,11 @@ when Kyle asks for one. Then this page starts with the idea behind it.
 | `--space`      | Room between and inside things                         |
 | `--round`      | Corners                                                |
 
+## The ribbon
+
+`.ribbon` says which template the site is made with. It sits in the corner, and on a phone it is a strip at the top. It
+stays when a project gets a look of its own.
+
 ## Words
 
 Short sentences in plain words. Say what to do, not what went wrong inside: "Width: enter 30 to 200 mm."

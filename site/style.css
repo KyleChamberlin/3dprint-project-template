@@ -117,7 +117,64 @@ button:disabled {
   justify-content: space-between;
   padding: calc(var(--space) / 2) 0;
 }
+.ribbon {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 148px;
+  height: 148px;
+  overflow: hidden;
+  pointer-events: none;
+}
+.ribbon a {
+  position: absolute;
+  top: 40px;
+  right: -50px;
+  width: 220px;
+  padding: 3px 0;
+  text-align: center;
+  font-size: var(--size-small);
+  line-height: 1.35;
+  color: var(--on-next);
+  background: var(--next);
+  text-decoration: none;
+  transform: rotate(45deg);
+  pointer-events: auto;
+}
+.ribbon a:hover {
+  text-decoration: underline;
+}
+.ribbon a:focus-visible {
+  outline-color: currentcolor;
+  outline-offset: -4px;
+}
+.ribbon b {
+  display: block;
+}
+header {
+  padding-right: 150px;
+}
 @media (max-width: 800px) {
+  header {
+    padding-right: 0;
+  }
+  .ribbon {
+    margin: calc(-1 * var(--space)) calc(-1 * var(--space)) var(--space);
+  }
+  .ribbon {
+    position: static;
+    width: auto;
+    height: auto;
+  }
+  .ribbon a {
+    position: static;
+    display: block;
+    width: auto;
+    transform: none;
+  }
+  .ribbon b {
+    display: inline;
+  }
   main {
     grid-template-columns: minmax(0, 1fr);
   }

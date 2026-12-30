@@ -109,3 +109,17 @@ test('the licence of the CAD engine comes with the page', async ({ page }) => {
   const answer = await page.request.get(await licence.evaluate((link: HTMLAnchorElement) => link.href));
   expect(await answer.text()).toContain('GNU GENERAL PUBLIC LICENSE');
 });
+
+for (const [screen, width] of [
+  ['a desktop', 1280],
+  ['a phone', 390],
+] as const)
+  test(`on ${screen} a ribbon leads to the template and hides nothing`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 });
+    const ribbon = page.getByRole('link', { name: 'Made with 3dprint-project-template' });
+    await expect(ribbon).toHaveAttribute('href', 'https://github.com/KyleChamberlin/3dprint-project-template');
+    await ribbon.click({ trial: true });
+    const [strip, title] = [await ribbon.boundingBox(), await page.getByRole('heading', { level: 1 }).boundingBox()];
+    expect(strip && title && (title.x + title.width <= strip.x || title.y >= strip.y + strip.height)).toBe(true);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+  });
