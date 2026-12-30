@@ -57,6 +57,10 @@ steps {
     glob = "docs/adr/*.md"
     check = "mise run lint:adrs"
   }
+  ["project"] {
+    glob = List("project.json", "README.md", "docs/*.md")
+    check = "mise run project:status --check"
+  }
   ["clippy"] {
     glob = List("core/**", "cad/parameters.json", "tests/designs.json")
     check = "cargo clippy --manifest-path core/Cargo.toml --locked --all-targets -- -D warnings"
